@@ -1,0 +1,9 @@
+{
+  "name": "AUREUS Mobile",
+  "short_name": "AUREUS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d151a",
+  "theme_color": "#101a20",
+  "description": "AUREUS trading dashboard prototype"
+}

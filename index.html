@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a20"><link rel="manifest" href="manifest.webmanifest">
+<title>AUREUS Mobile</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div><b>AUREUS</b><small>MOBILE TRADING CONTROL</small></div></div><span class="pill warn" id="connection">NOT CONNECTED</span></header>
+<main>
+<section class="hero"><div><small>ACCOUNT MODE</small><h1>XM MT5 · DEMO</h1><p>Android dashboard prototype</p></div><div class="status"><i></i><span id="botStatus">Standby</span></div></section>
+<div class="grid">
+ <article><small>ACCOUNT BALANCE</small><strong id="balance">$10.00</strong><small>Demo placeholder</small></article>
+ <article><small>TODAY'S P/L</small><strong id="pnl">$0.00</strong><small>Not connected to broker</small></article>
+ <article><small>OPEN POSITIONS</small><strong id="positions">0</strong><small>Broker data unavailable</small></article>
+ <article><small>RISK PER TRADE</small><strong>2%</strong><small>Configured limit</small></article>
+</div>
+<section class="panel"><div class="sectionhead"><h2>Bot controls</h2><span class="pill">LOCAL PREVIEW</span></div>
+<div class="controls"><button class="start" id="start">▶ START DEMO</button><button class="pause" id="pause">Ⅱ PAUSE</button><button class="stop" id="stop">■ STOP</button></div>
+<p class="note">These buttons only change this app's preview state. They do not send orders to XM.</p></section>
+<section class="panel"><div class="sectionhead"><h2>Strategy settings</h2><span class="pill">AUREUS SCALPER</span></div>
+<div class="setting"><span>Instrument</span><b>XAUUSD</b></div>
+<div class="setting"><span>Trend filter</span><b>H1 / M15</b></div>
+<div class="setting"><span>Entry timeframe</span><b>M5</b></div>
+<div class="setting"><span>Entry logic</span><b>EMA 20/50 pullback + RSI</b></div>
+<div class="setting"><span>Stop management</span><b>SL / TP + break-even</b></div>
+<div class="setting"><span>Maximum positions</span><b>1</b></div>
+<div class="setting"><span>Martingale / Grid</span><b class="good">DISABLED</b></div>
+<div class="setting"><span>Daily loss limit</span><b>6%</b></div>
+<div class="setting"><span>Pause after losses</span><b>3 consecutive</b></div>
+</section>
+<section class="panel"><div class="sectionhead"><h2>Broker connection</h2><span class="pill warn">NOT AVAILABLE YET</span></div>
+<p class="note">XM MT5 mobile does not run Expert Advisors. A public retail XM API for direct Android order execution has not been verified. Live connection stays disabled until a supported route is confirmed.</p>
+<label>Connection status</label><div class="connectionbox">● Waiting for supported XM execution method</div>
+</section>
+<section class="panel"><div class="sectionhead"><h2>Activity</h2><button class="link" id="clear">Clear</button></div><ul id="log"><li><time>Now</time> App opened. Broker is disconnected.</li><li><time>Now</time> Demo preview only; no real orders can be sent.</li></ul></section>
+<footer>AUREUS MOBILE · BUILD 0.1 · DEMO DASHBOARD ONLY</footer>
+</main><script src="app.js"></script>
+</body></html>
