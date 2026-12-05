@@ -1,39 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101a20"><link rel="manifest" href="manifest.webmanifest">
-<title>AUREUS Mobile</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a20">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AUREUS Mobile</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.account-form{display:grid;gap:10px}
+.account-form label{display:grid;gap:6px}
+.account-form input{width:100%;padding:12px;border:1px solid #38505a;border-radius:10px;background:#0d191f;color:#eef4f2;font:14px system-ui}
+.account-form input::placeholder{color:#71868c}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.account-actions button{background:#806332}
+.account-actions button.secondary{background:#34474e}
+.form-hint{font-size:11px;line-height:1.5;color:#9aadb1;margin:4px 0 0}
+#accountNotice{font-size:12px;line-height:1.5;padding:10px;border-radius:10px;background:#1c3035;color:#e7c16d;margin-top:10px}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">A</div><div><b>AUREUS</b><small>MOBILE TRADING CONTROL</small></div></div><span class="pill warn" id="connection">NOT CONNECTED</span></header>
 <main>
-<section class="hero"><div><small>ACCOUNT MODE</small><h1>XM MT5 · DEMO</h1><p>Android dashboard prototype</p></div><div class="status"><i></i><span id="botStatus">Standby</span></div></section>
+<section class="hero"><div><small>ACCOUNT MODE</small><h1 id="accountHeading">MT5 · DEMO</h1><p>Android dashboard prototype</p></div><div class="status"><i></i><span id="botStatus">Standby</span></div></section>
 <div class="grid">
- <article><small>ACCOUNT BALANCE</small><strong id="balance">$10.00</strong><small>Demo placeholder</small></article>
- <article><small>TODAY'S P/L</small><strong id="pnl">$0.00</strong><small>Not connected to broker</small></article>
- <article><small>OPEN POSITIONS</small><strong id="positions">0</strong><small>Broker data unavailable</small></article>
+ <article><small>ACCOUNT BALANCE</small><strong id="balance">—</strong><small>Waiting for broker connection</small></article>
+ <article><small>TODAY'S P/L</small><strong id="pnl">—</strong><small>Broker data unavailable</small></article>
+ <article><small>OPEN POSITIONS</small><strong id="positions">—</strong><small>Broker data unavailable</small></article>
  <article><small>RISK PER TRADE</small><strong>2%</strong><small>Configured limit</small></article>
 </div>
 <section class="panel"><div class="sectionhead"><h2>Bot controls</h2><span class="pill">LOCAL PREVIEW</span></div>
 <div class="controls"><button class="start" id="start">▶ START DEMO</button><button class="pause" id="pause">Ⅱ PAUSE</button><button class="stop" id="stop">■ STOP</button></div>
-<p class="note">These buttons only change this app's preview state. They do not send orders to XM.</p></section>
+<p class="note">These buttons only change this app's preview state. They do not send orders to a broker.</p></section>
 <section class="panel"><div class="sectionhead"><h2>Strategy settings</h2><span class="pill">AUREUS SCALPER</span></div>
-<div class="setting"><span>Instrument</span><b>XAUUSD</b></div>
-<div class="setting"><span>Trend filter</span><b>H1 / M15</b></div>
-<div class="setting"><span>Entry timeframe</span><b>M5</b></div>
-<div class="setting"><span>Entry logic</span><b>EMA 20/50 pullback + RSI</b></div>
-<div class="setting"><span>Stop management</span><b>SL / TP + break-even</b></div>
-<div class="setting"><span>Maximum positions</span><b>1</b></div>
-<div class="setting"><span>Martingale / Grid</span><b class="good">DISABLED</b></div>
-<div class="setting"><span>Daily loss limit</span><b>6%</b></div>
-<div class="setting"><span>Pause after losses</span><b>3 consecutive</b></div>
+<div class="setting"><span>Instrument</span><b>XAUUSD</b></div><div class="setting"><span>Trend filter</span><b>H1 / M15</b></div><div class="setting"><span>Entry timeframe</span><b>M5</b></div><div class="setting"><span>Entry logic</span><b>EMA 20/50 pullback + RSI</b></div><div class="setting"><span>Stop management</span><b>SL / TP + break-even</b></div><div class="setting"><span>Maximum positions</span><b>1</b></div><div class="setting"><span>Martingale / Grid</span><b class="good">DISABLED</b></div><div class="setting"><span>Daily loss limit</span><b>6%</b></div><div class="setting"><span>Pause after losses</span><b>3 consecutive</b></div>
 </section>
-<section class="panel"><div class="sectionhead"><h2>Broker connection</h2><span class="pill warn">NOT AVAILABLE YET</span></div>
-<p class="note">XM MT5 mobile does not run Expert Advisors. A public retail XM API for direct Android order execution has not been verified. Live connection stays disabled until a supported route is confirmed.</p>
-<label>Connection status</label><div class="connectionbox">● Waiting for supported XM execution method</div>
+<section class="panel" id="mt5Settings">
+ <div class="sectionhead"><h2>MT5 account settings</h2><span class="pill warn" id="accountState">NOT CONNECTED</span></div>
+ <form class="account-form" id="mt5Form" autocomplete="off">
+  <label>Broker name<input id="brokerName" type="text" placeholder="e.g. XM, Exness, Deriv, HFM" autocomplete="off" required></label>
+  <label>MT5 server<input id="mt5Server" type="text" placeholder="Enter the exact MT5 server name" autocomplete="off" required></label>
+  <label>Trading login / account number<input id="mt5Login" type="text" inputmode="numeric" placeholder="Enter your MT5 login" autocomplete="off" required></label>
+  <label>Trading password<input id="mt5Password" type="password" placeholder="Do not use a real password yet" autocomplete="new-password" required></label>
+  <div class="account-actions"><button type="submit">CONNECT ACCOUNT</button><button type="button" class="secondary" id="disconnectAccount">DISCONNECT</button></div>
+ </form>
+ <p class="form-hint">This is a setup preview only. It does not save or transmit your password. Do not enter a real trading password until a secure AUREUS execution server is installed and verified.</p>
+ <div id="accountNotice" role="status">Connection is not configured yet. Your account details are not being sent anywhere.</div>
 </section>
 <section class="panel"><div class="sectionhead"><h2>Activity</h2><button class="link" id="clear">Clear</button></div><ul id="log"><li><time>Now</time> App opened. Broker is disconnected.</li><li><time>Now</time> Demo preview only; no real orders can be sent.</li></ul></section>
-<footer>AUREUS MOBILE · BUILD 0.1 · DEMO DASHBOARD ONLY</footer>
-</main><script src="app.js"></script>
-</body></html>
+<footer>AUREUS MOBILE · BUILD 0.2 · MT5 CONNECTION SETUP PREVIEW</footer>
+</main>
+<script>
+(function(){
+ const form=document.getElementById('mt5Form'), notice=document.getElementById('accountNotice');
+ const status=document.getElementById('accountState'), connection=document.getElementById('connection');
+ const password=document.getElementById('mt5Password'), logList=document.getElementById('log');
+ function addLog(message){const item=document.createElement('li'),time=document.createElement('time');time.textContent=new Date().toLocaleTimeString();item.append(time,document.createTextNode(message));logList.prepend(item);}
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const broker=document.getElementById('brokerName').value.trim(),server=document.getElementById('mt5Server').value.trim(),login=document.getElementById('mt5Login').value.trim();
+  if(!broker||!server||!login||!password.value){notice.textContent='Please complete all fields. No details have been sent.';return;}
+  password.value='';
+  status.textContent='NOT CONNECTED';connection.textContent='NOT CONNECTED';
+  notice.textContent='No login was attempted. The secure execution server is not configured yet, and your password has been cleared.';
+  addLog('Connection requested for '+broker+' ('+server+'), login ending '+login.slice(-3)+'. No credentials were sent.');
+ });
+ document.getElementById('disconnectAccount').addEventListener('click',function(){
+  form.reset();status.textContent='NOT CONNECTED';connection.textContent='NOT CONNECTED';
+  notice.textContent='Form cleared. No broker session was active.';addLog('MT5 account form cleared. No broker session was active.');
+ });
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
